@@ -1,0 +1,8 @@
+bin/
+obj/
+dist/
+.vs/
+*.user
+devices.json
+devices.json.*
+FodyWeavers.xsd
