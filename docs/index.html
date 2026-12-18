@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LAN Scanner</title>
-<meta name="claude:search" content="Product page for LAN Scanner by White Coat Foundry, a small portable Windows app that scans the local network, lists devices, watches chosen ones and shows custom device groups on a dashboard. Dark page with a live mock of the app window, feature list, scan steps and system requirements. A software landing page or download page.">
+<meta name="description" content="LAN Scanner finds every device on your local network, names it and keeps watch. Free for Windows and Android under the GNU GPL v3, made entirely by AI.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
@@ -109,6 +109,14 @@ dt{color:var(--muted)}
 .get{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:clamp(20px,3vw,32px);align-self:start}
 .get .file{display:flex;align-items:center;gap:14px;margin-top:20px;padding:14px;background:var(--bg);border-radius:8px;border:1px solid var(--border)}
 .get .file b{display:block}
+.get .file .btn{margin-left:auto;flex:none}
+.gets{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,28px);margin-top:28px}
+.open{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,28px);margin-top:28px}
+.open .card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:clamp(20px,3vw,28px)}
+.open .card p{margin-top:10px;color:var(--muted)}
+.open .card a{color:#3B82F6}
+footer .maker{display:flex;align-items:center;gap:10px}
+footer a{color:var(--muted)}
 .get ol{margin:20px 0 0;padding-left:1.2em;color:var(--muted)}
 .get li{margin-top:6px}
 .get li b{color:var(--ink);font-weight:600}
@@ -116,7 +124,7 @@ footer{background:var(--chrome);border-top:1px solid var(--border);font-size:14p
 footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 
 @media(max-width:900px){
-.hero .wrap,.req .wrap{grid-template-columns:minmax(0,1fr)}
+.hero .wrap,.req .wrap,.gets,.open{grid-template-columns:minmax(0,1fr)}
 .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:600px){
@@ -139,7 +147,8 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
     <div class="links">
       <a href="#features">Features</a>
       <a href="#how">How a scan works</a>
-      <a href="#get">Get it</a>
+      <a href="#open">Open source</a>
+      <a href="#get">Download</a>
     </div>
   </div>
 </nav>
@@ -150,13 +159,13 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
       <h1>See every device on your network in four seconds.</h1>
       <p class="lead">LAN Scanner finds everything on your local network, names it, and keeps watch. Group your cameras, servers or printers into tiles and know at a glance when one drops off.</p>
       <div class="cta">
-        <a class="btn primary" href="#get">Get LAN Scanner</a>
+        <a class="btn primary" href="#get">Download free</a>
         <a class="btn" href="#features">See what it does</a>
       </div>
       <div class="facts">
-        <span><b>One 945 KB exe</b>, no installer</span>
-        <span><b>Windows 7</b> to Windows 11</span>
-        <span>No drivers, no Npcap</span>
+        <span><b>Windows</b> and <b>Android</b></span>
+        <span><b>Free</b> under the GNU GPL v3</span>
+        <span>Made entirely by AI</span>
       </div>
     </div>
 
@@ -212,36 +221,71 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
   </div>
 </section>
 
-<section class="band req" id="get">
+<section class="band" id="open">
   <div class="wrap">
-    <div>
-      <h2>Requirements</h2>
-      <dl>
-        <dt>Windows</dt><dd>7 SP1, 8.1, 10, 11, Server 2016 and later</dd>
-        <dt>Runtime</dt><dd>.NET Framework 4.6.2 or later. Built into Windows 10 and 11; Windows 7 needs it installed once.</dd>
-        <dt>Rights</dt><dd>A standard user account. No administrator rights.</dd>
-        <dt>Network</dt><dd>One active wired or Wi‑Fi adapter. Subnets larger than /24 are scanned as the /24 around your PC.</dd>
-        <dt>Disk</dt><dd>945 KB, plus a small devices.json next to the exe</dd>
-      </dl>
-    </div>
-    <div class="get">
-      <h2>Get it</h2>
-      <p class="muted" style="margin-top:10px">LAN Scanner is a single portable file. Copy it anywhere, a USB stick included, and run it.</p>
-      <div class="file">
-        <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#2563EB"/><path d="M6.2 11.2a8.2 8.2 0 0 1 11.6 0M8.9 13.9a4.4 4.4 0 0 1 6.2 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="12" cy="16.6" r="1.7" fill="#fff"/></svg>
-        <div><b>LanScanner.exe</b><span class="muted" style="font-size:14px">Version 1.0 · 945 KB · White Coat Foundry</span></div>
+    <h2>Free, open and made by AI</h2>
+    <div class="open">
+      <div class="card">
+        <h3>Free software under the GPL</h3>
+        <p>LAN Scanner is released under the <a href="https://github.com/drvishalraut-eng/lan-scanner/blob/main/LICENSE">GNU General Public License, version 3</a> or later. Use it, share it, read the code and change it, as long as what you share stays under the same license. It comes with no warranty.</p>
+        <p><a href="https://github.com/drvishalraut-eng/lan-scanner">Source code on GitHub</a></p>
       </div>
-      <ol>
-        <li><b>Run LanScanner.exe.</b> It finds your network and scans straight away.</li>
-        <li><b>Right-click a device</b> to rename it, watch it, or put it in a group.</li>
-        <li><b>Close the window</b> and it keeps watching from the tray.</li>
-      </ol>
+      <div class="card">
+        <h3>Made entirely by AI</h3>
+        <p>Every part of LAN Scanner was made by AI: the Windows and Android apps, their design, this page and its text were written by Claude, an AI model made by Anthropic, and published by White Coat Foundry.</p>
+        <p>No account, no analytics, no cloud. The apps talk only to devices on your own network.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band req" id="get">
+  <div class="wrap" style="display:block">
+    <h2>Download</h2>
+    <p class="muted" style="margin-top:10px;max-width:44em">Both downloads are free. Each is a single file with nothing to install alongside it.</p>
+    <div class="gets">
+      <div class="get">
+        <h3>Windows</h3>
+        <div class="file">
+          <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#2563EB"/><path d="M6.2 11.2a8.2 8.2 0 0 1 11.6 0M8.9 13.9a4.4 4.4 0 0 1 6.2 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="12" cy="16.6" r="1.7" fill="#fff"/></svg>
+          <div><b>LanScanner.exe</b><span class="muted" style="font-size:14px">Version 1.0 · 963 KB</span></div>
+          <a class="btn primary" href="https://github.com/drvishalraut-eng/lan-scanner/releases/latest/download/LanScanner.exe">Download</a>
+        </div>
+        <ol>
+          <li><b>Run LanScanner.exe.</b> It is portable: copy it anywhere, a USB stick included.</li>
+          <li><b>If Windows SmartScreen warns you,</b> choose More info, then Run anyway. The exe is not code-signed.</li>
+          <li><b>Close the window</b> and it keeps watching from the tray.</li>
+        </ol>
+        <dl>
+          <dt>Windows</dt><dd>7 SP1, 8.1, 10, 11, Server 2016 and later</dd>
+          <dt>Runtime</dt><dd>.NET Framework 4.6.2 or later. Built into Windows 10 and 11.</dd>
+          <dt>Rights</dt><dd>A standard user account. No administrator rights.</dd>
+        </dl>
+      </div>
+      <div class="get">
+        <h3>Android</h3>
+        <div class="file">
+          <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#2563EB"/><path d="M6.2 11.2a8.2 8.2 0 0 1 11.6 0M8.9 13.9a4.4 4.4 0 0 1 6.2 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="12" cy="16.6" r="1.7" fill="#fff"/></svg>
+          <div><b>LanScanner.apk</b><span class="muted" style="font-size:14px">Version 1.0 · 475 KB</span></div>
+          <a class="btn primary" href="https://github.com/drvishalraut-eng/lan-scanner/releases/latest/download/LanScanner.apk">Download</a>
+        </div>
+        <ol>
+          <li><b>Open the downloaded APK</b> on your phone.</li>
+          <li><b>Allow installing unknown apps</b> for your browser or file manager when Android asks. The app is not on Google Play.</li>
+          <li><b>Allow notifications</b> so it can alert you while it monitors.</li>
+        </ol>
+        <dl>
+          <dt>Android</dt><dd>8.0 and later, on Wi‑Fi or Ethernet</dd>
+          <dt>Note</dt><dd>Android 10 and later hide most MAC addresses from apps, so phones show fewer vendor names than Windows.</dd>
+          <dt>Permissions</dt><dd>Network access and notifications. No location, contacts or storage.</dd>
+        </dl>
+      </div>
     </div>
   </div>
 </section>
 
 <footer class="band" style="padding-block:24px">
-  <div class="wrap"><span>© 2026 White Coat Foundry</span><span>LAN Scanner 1.0</span></div>
+  <div class="wrap"><span class="maker"><img src="seal.png" width="28" height="28" alt="White Coat Foundry seal">© 2026 White Coat Foundry · GNU GPL v3</span><span>LAN Scanner 1.0 · <a href="https://github.com/drvishalraut-eng/lan-scanner">Source on GitHub</a></span></div>
 </footer>
 
 <script>

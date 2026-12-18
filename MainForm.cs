@@ -72,6 +72,7 @@ namespace LanScanner
             var menu = new ContextMenuStrip();
             menu.Items.Add("Show", null, (s, e) => RestoreWindow());
             menu.Items.Add("Rescan", null, (s, e) => StartScan());
+            menu.Items.Add("About LAN Scanner", null, (s, e) => ShowAbout());
             menu.Items.Add(new ToolStripSeparator());
             menu.Items.Add("Exit", null, (s, e) => ExitApplication());
             tray.Icon = Theme.MakeIcon(16);
@@ -578,6 +579,12 @@ namespace LanScanner
             nextScan = (lastScan ?? DateTime.Now).AddMinutes(store.Settings.ScanMinutes);
             nextPing = DateTime.Now;
             Changed();
+        }
+
+        void ShowAbout()
+        {
+            RestoreWindow();
+            using (var dialog = new AboutDialog()) dialog.ShowDialog(this);
         }
 
         void ShowDeviceMenu(Device device, Point location)

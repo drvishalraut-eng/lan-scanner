@@ -102,6 +102,10 @@ final class Engine {
         return instance;
     }
 
+    boolean started() {
+        return started;
+    }
+
     void start() {
         if (started) return;
         started = true;

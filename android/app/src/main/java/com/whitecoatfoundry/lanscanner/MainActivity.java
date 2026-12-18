@@ -5,6 +5,8 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ClipData;
 import android.content.ClipboardManager;
+import android.content.Context;
+import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Typeface;
 import android.os.Build;
@@ -34,6 +36,7 @@ import java.util.function.Function;
 
 public final class MainActivity extends Activity implements Engine.Listener {
     private static final String ALL_GROUPS = null, UNASSIGNED = "";
+    private static final long SPLASH_MS = 900, SPLASH_FADE_MS = 220;
 
     private Engine engine;
     private Widgets.TopBar topBar;
@@ -50,8 +53,10 @@ public final class MainActivity extends Activity implements Engine.Listener {
 
     @Override
     protected void onCreate(Bundle state) {
+        setTheme(R.style.App);
         super.onCreate(state);
         engine = Engine.get(this);
+        boolean coldStart = !engine.started();
         if (state != null) showingDevices = state.getBoolean("devices");
 
         LinearLayout root = new LinearLayout(this);
@@ -80,11 +85,31 @@ public final class MainActivity extends Activity implements Engine.Listener {
         pages.addView(dashboardPage);
         pages.addView(devicesPage);
         root.addView(pages, new LinearLayout.LayoutParams(-1, 0, 1));
-        setContentView(root);
+        FrameLayout content = new FrameLayout(this);
+        content.addView(root);
+        setContentView(content);
+        if (coldStart) showSplash(content);
 
         showPage(showingDevices);
         requestNotifications();
         engine.start();
+    }
+
+    // On a cold start the splash covers the app while the first scan begins, then fades away.
+    private void showSplash(FrameLayout content) {
+        Widgets.SplashView splash = new Widgets.SplashView(this, versionName(this));
+        Ui.fitSystemBars(splash);
+        content.addView(splash, new FrameLayout.LayoutParams(-1, -1));
+        splash.animate().alpha(0).setStartDelay(SPLASH_MS).setDuration(SPLASH_FADE_MS)
+                .withEndAction(() -> content.removeView(splash));
+    }
+
+    static String versionName(Context context) {
+        try {
+            return context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionName;
+        } catch (PackageManager.NameNotFoundException e) {
+            return "";
+        }
     }
 
     @Override
@@ -492,12 +517,6 @@ public final class MainActivity extends Activity implements Engine.Listener {
         Switch alertGroups = addSwitch(body, "Alert on group changes", s.alertGroups);
         Switch boot = addSwitch(body, "Start monitoring on boot", s.startOnBoot);
 
-        TextView about = Ui.label(this, 12, Ui.MUTED, false);
-        about.setSingleLine(false);
-        about.setText("LAN Scanner 1.0 · White Coat Foundry");
-        about.setPadding(0, Ui.px(this, 16), 0, 0);
-        body.addView(about);
-
         ScrollView scroll = new ScrollView(this);
         scroll.addView(body);
         new AlertDialog.Builder(this)
@@ -514,6 +533,7 @@ public final class MainActivity extends Activity implements Engine.Listener {
                     engine.settingsSaved();
                 })
                 .setNegativeButton("Cancel", null)
+                .setNeutralButton("About", (d, w) -> startActivity(new Intent(this, AboutActivity.class)))
                 .show();
     }
 

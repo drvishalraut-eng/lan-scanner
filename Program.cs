@@ -27,7 +27,25 @@ namespace LanScanner
                 Application.EnableVisualStyles();
                 Application.SetCompatibleTextRenderingDefault(false);
                 ToolStripManager.Renderer = new DarkRenderer();
-                Application.Run(new MainForm(Array.IndexOf(args, "--tray") >= 0));
+                var tray = Array.IndexOf(args, "--tray") >= 0;
+                var main = new MainForm(tray);
+                if (tray)
+                {
+                    Application.Run(main);
+                    return;
+                }
+
+                // The splash is the message loop's form until it hands over; the main window's handle is made
+                // up front so its first scan runs while the splash is showing.
+                var splash = new SplashForm();
+                var context = new ApplicationContext(splash);
+                splash.Shown += (s, e) =>
+                {
+                    _ = main.Handle;
+                    context.MainForm = main;
+                    splash.Finish(main);
+                };
+                Application.Run(context);
             }
         }
 

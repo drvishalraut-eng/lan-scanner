@@ -388,4 +388,56 @@ final class Widgets {
             }
         }
     }
+
+    // Startup screen like the Windows one: logo and name in the middle, the maker's seal and name bottom-left,
+    // the version bottom-right and an accent segment sweeping along the bottom edge.
+    static final class SplashView extends View {
+        private static final long SWEEP_MS = 1400;
+
+        private final Paint fill = Ui.fill(0), line = Ui.fill(0), image = new Paint(Paint.FILTER_BITMAP_FLAG);
+        private final TextPaint name, small, version;
+        private final RectF logo = new RectF(), seal = new RectF();
+        private final android.graphics.Bitmap sealBitmap;
+        private final String versionText;
+        private final long started = android.os.SystemClock.uptimeMillis();
+
+        SplashView(Context context, String versionName) {
+            super(context);
+            name = Ui.paint(context, 28, Ui.INK, Ui.MEDIUM);
+            name.setTextAlign(Paint.Align.CENTER);
+            small = Ui.paint(context, 12, Ui.MUTED, Typeface.DEFAULT);
+            version = Ui.paint(context, 12, Ui.MUTED, Typeface.DEFAULT);
+            version.setTextAlign(Paint.Align.RIGHT);
+            sealBitmap = android.graphics.BitmapFactory.decodeResource(context.getResources(), R.drawable.wcf_seal);
+            versionText = "Version " + versionName;
+            setClickable(true);
+        }
+
+        @Override
+        protected void onDraw(Canvas canvas) {
+            Context c = getContext();
+            float w = getWidth(), top = getPaddingTop(), bottom = getHeight() - getPaddingBottom();
+            canvas.drawColor(Ui.WINDOW);
+
+            float size = Ui.dp(c, 96), cy = (top + bottom) / 2 - Ui.dp(c, 24);
+            logo.set((w - size) / 2, cy - size / 2, (w + size) / 2, cy + size / 2);
+            Ui.logo(canvas, logo, fill, line);
+            Ui.text(canvas, "LAN Scanner", name, w / 2, logo.bottom + Ui.dp(c, 40), w);
+
+            float pad = Ui.dp(c, 20), sealSize = Ui.dp(c, 30), rowY = bottom - Ui.dp(c, 26);
+            seal.set(pad, rowY - sealSize / 2, pad + sealSize, rowY + sealSize / 2);
+            canvas.drawBitmap(sealBitmap, null, seal, image);
+            Ui.text(canvas, "White Coat Foundry", small, seal.right + Ui.dp(c, 8), rowY, w / 2);
+            Ui.text(canvas, versionText, version, w - pad, rowY, w / 3);
+
+            float barH = Ui.dp(c, 3), segment = Ui.dp(c, 96);
+            fill.setColor(Ui.CHROME);
+            canvas.drawRect(0, bottom - barH, w, bottom, fill);
+            float t = (android.os.SystemClock.uptimeMillis() - started) % SWEEP_MS / (float) SWEEP_MS;
+            float x = -segment + t * (w + segment);
+            fill.setColor(Ui.ACCENT);
+            canvas.drawRect(Math.max(0, x), bottom - barH, Math.min(w, x + segment), bottom, fill);
+            if (isAttachedToWindow()) postInvalidateOnAnimation();
+        }
+    }
 }

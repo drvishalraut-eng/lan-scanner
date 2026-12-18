@@ -26,6 +26,7 @@
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Drawing" />
     <EmbeddedResource Include="Resources\oui.gz" LogicalName="LanScanner.oui.gz" />
+    <EmbeddedResource Include="Resources\seal.png" LogicalName="LanScanner.seal.png" />
   </ItemGroup>
 
   <Target Name="Dist" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">

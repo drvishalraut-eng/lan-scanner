@@ -461,6 +461,14 @@ namespace LanScanner
             alertGroup = new ToggleSwitch { Checked = settings.AlertGroupChange };
             startup = new ToggleSwitch { Checked = startWithWindows };
 
+            var about = new FlatButton { Text = "About" };
+            about.Location = new Point(16, ClientSize.Height - 16 - about.Height);
+            about.Click += (s, e) =>
+            {
+                using (var dialog = new AboutDialog()) dialog.ShowDialog(this);
+            };
+            Controls.Add(about);
+
             var rows = new Control[] { scan, ping, failures, alertNew, alertDown, alertGroup, startup };
             for (var i = 0; i < rows.Length; i++)
             {
