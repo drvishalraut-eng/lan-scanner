@@ -1,0 +1,68 @@
+plugins {
+    id 'com.android.application'
+}
+
+def keystoreFile = rootProject.file('keystore.properties')
+def keystore = new Properties()
+if (keystoreFile.exists()) keystoreFile.withInputStream { keystore.load(it) }
+
+android {
+    namespace 'com.whitecoatfoundry.lanscanner'
+    compileSdk 35
+    buildToolsVersion '35.0.0'
+
+    defaultConfig {
+        applicationId 'com.whitecoatfoundry.lanscanner'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+
+    signingConfigs {
+        release {
+            storeFile keystore['storeFile'] ? rootProject.file(keystore['storeFile']) : null
+            storePassword keystore['storePassword']
+            keyAlias keystore['keyAlias']
+            keyPassword keystore['keyPassword']
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        // English-only UI built in code; views are created from code only; Engine holds the application context.
+        disable 'SetTextI18n', 'ViewConstructor', 'StaticFieldLeak', 'DataExtractionRules'
+        warningsAsErrors true
+    }
+
+    sourceSets {
+        main {
+            assets.srcDirs = ['../../Resources']
+        }
+    }
+}
+
+tasks.register('dist', Copy) {
+    dependsOn 'assembleRelease'
+    from layout.buildDirectory.dir('outputs/apk/release')
+    include '*.apk'
+    into rootProject.file('../dist')
+    rename { 'LanScanner.apk' }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.compilerArgs << '-Xlint:deprecation' << '-Xlint:unchecked'
+}

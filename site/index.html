@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAN Scanner</title>
+<meta name="claude:search" content="Product page for LAN Scanner by White Coat Foundry, a small portable Windows app that scans the local network, lists devices, watches chosen ones and shows custom device groups on a dashboard. Dark page with a live mock of the app window, feature list, scan steps and system requirements. A software landing page or download page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#12151C;--chrome:#0D1016;--surface:#1A1F29;--border:#2F384A;--alt:#161B24;--pill:#1E2530;--ink:#E6E9EF;--muted:#9AA3B2;--accent:#2563EB;--accent2:#3B82F6;--on:#34D399;--warn:#FBBF24;--down:#F87171;--downtint:#2A1618;--newtint:#2A2412}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{line-height:1.05;margin:0;font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(36px,5vw,52px)}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:18px;line-height:1.3}
+p{margin:0}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.muted{color:var(--muted)}
+.mono{font-family:Consolas,"JetBrains Mono",monospace}
+
+nav{position:sticky;top:0;z-index:5;background:var(--chrome);border-bottom:1px solid var(--border)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;margin-right:auto}
+.links{display:flex;gap:6px;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--muted);padding:10px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.links a:hover,.links a:focus-visible{color:var(--ink);background:var(--pill)}
+:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+
+.hero{background:radial-gradient(1100px 520px at 78% 10%,#1b2a4d 0%,var(--bg) 60%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,56px);align-items:center}
+.hero p.lead{font-size:18px;color:var(--muted);margin-top:18px;max-width:34em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:8px;font-weight:600;text-decoration:none;border:1px solid var(--border);background:var(--surface)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent2)}
+.btn:hover{background:var(--pill)}
+.facts{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:28px;color:var(--muted);font-size:15px}
+.facts b{color:var(--ink);font-weight:600}
+
+.win{background:var(--border);border-radius:10px;padding:1px;box-shadow:0 30px 80px #0009,0 0 0 1px #0004}
+.win>div{background:var(--bg);border-radius:9px;overflow:hidden}
+.bar{display:flex;align-items:center;gap:8px;background:var(--chrome);height:44px;padding:0 6px 0 14px;font-size:14px}
+.bar .title{font-weight:600;margin-right:10px}
+.tab{border:0;background:none;color:var(--muted);font:inherit;padding:6px 14px;border-radius:999px;cursor:pointer;min-height:32px}
+.tab[aria-selected=true]{background:var(--pill);color:var(--ink)}
+.bar .ctl{margin-left:auto;display:flex;color:var(--muted)}
+.bar .ctl span{width:40px;text-align:center}
+.view{display:none}.view.on{display:block}
+.vh{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;flex-wrap:wrap}
+.vh .t{margin-right:auto}
+.vh .t b{font-size:18px;display:block;line-height:1.3}
+.vh .t span{font-size:13px;color:var(--muted)}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.mini{white-space:nowrap;font:inherit;font-size:13px;border-radius:6px;padding:6px 12px;border:1px solid var(--border);background:var(--surface);color:var(--ink)}
+.mini.p{background:var(--accent);border-color:var(--accent);color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:4px 16px 16px}
+.tile{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px;min-height:132px;display:flex;flex-direction:column}
+.tile .n{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:14px;gap:8px}
+.tile .n span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;display:inline-block}
+.tile .c{margin-top:6px;font-size:14px;color:var(--muted)}
+.tile .c b{font-size:28px;color:var(--ink);font-weight:600;margin-right:2px}
+.tile .pb{height:6px;border-radius:3px;background:var(--border);margin-top:8px;overflow:hidden}
+.tile .pb i{display:block;height:100%;border-radius:3px}
+.tile .note{font-size:13px;margin-top:auto;padding-top:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.foot{background:var(--chrome);font-size:13px;color:var(--muted);padding:9px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.foot .r{margin-left:auto;display:flex;align-items:center;gap:8px}
+.sw{width:30px;height:16px;border-radius:8px;background:var(--accent);position:relative;display:inline-block}
+.sw::after{content:"";position:absolute;right:3px;top:3px;width:10px;height:10px;border-radius:50%;background:#fff}
+.prog{height:4px;background:var(--on)}
+.list{overflow-x:auto}
+.list table{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}
+.list th{text-align:left;font-weight:400;color:var(--muted);font-size:12px;padding:6px 8px;white-space:nowrap}
+.list td{padding:0 8px;height:34px;white-space:nowrap;max-width:170px;overflow:hidden;text-overflow:ellipsis}
+.list tr:nth-child(even) td{background:var(--alt)}
+.list tr.down td{background:var(--downtint)}
+.list tr.new td{background:var(--newtint)}
+.list td:first-child{padding-left:16px}
+.star{color:var(--warn)}
+.sample{font-size:13px;color:var(--muted);margin-top:10px;text-align:right}
+
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:36px}
+.feat h3{display:flex;align-items:center;gap:10px}
+.feat p{color:var(--muted);margin-top:8px}
+.feat svg{flex:none}
+
+.how{background:var(--chrome);border-block:1px solid var(--border)}
+.steps{margin-top:32px;display:grid;gap:10px}
+.step{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:16px;align-items:center}
+.step .track{background:var(--surface);border-radius:6px;height:34px;position:relative;overflow:hidden}
+.step .track i{position:absolute;top:0;bottom:0;border-radius:6px;background:var(--accent)}
+.step .track span{position:absolute;inset:0;display:flex;align-items:center;padding:0 12px;font-size:14px;white-space:nowrap}
+.step .lab b{display:block}
+.step .lab span{font-size:14px;color:var(--muted)}
+.axis{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:16px;font-size:13px;color:var(--muted)}
+.axis div:last-child{display:flex;justify-content:space-between}
+
+.req .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px)}
+dl{margin:24px 0 0;display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);border-top:1px solid var(--border)}
+dt,dd{margin:0;padding:12px 0;border-bottom:1px solid var(--border)}
+dt{color:var(--muted)}
+.get{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:clamp(20px,3vw,32px);align-self:start}
+.get .file{display:flex;align-items:center;gap:14px;margin-top:20px;padding:14px;background:var(--bg);border-radius:8px;border:1px solid var(--border)}
+.get .file b{display:block}
+.get ol{margin:20px 0 0;padding-left:1.2em;color:var(--muted)}
+.get li{margin-top:6px}
+.get li b{color:var(--ink);font-weight:600}
+footer{background:var(--chrome);border-top:1px solid var(--border);font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+
+@media(max-width:900px){
+.hero .wrap,.req .wrap{grid-template-columns:minmax(0,1fr)}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+.grid,.tiles{grid-template-columns:minmax(0,1fr)}
+.step,.axis{grid-template-columns:minmax(0,1fr);gap:6px}
+.axis div:first-child{display:none}
+.links{display:none}
+.bar .ctl{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap band" style="padding-block:0">
+    <a class="brand" href="#top" aria-label="LAN Scanner home">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#2563EB"/><path d="M6.2 11.2a8.2 8.2 0 0 1 11.6 0M8.9 13.9a4.4 4.4 0 0 1 6.2 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="12" cy="16.6" r="1.7" fill="#fff"/></svg>
+      LAN Scanner
+    </a>
+    <div class="links">
+      <a href="#features">Features</a>
+      <a href="#how">How a scan works</a>
+      <a href="#get">Get it</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <h1>See every device on your network in four seconds.</h1>
+      <p class="lead">LAN Scanner finds everything on your local network, names it, and keeps watch. Group your cameras, servers or printers into tiles and know at a glance when one drops off.</p>
+      <div class="cta">
+        <a class="btn primary" href="#get">Get LAN Scanner</a>
+        <a class="btn" href="#features">See what it does</a>
+      </div>
+      <div class="facts">
+        <span><b>One 945 KB exe</b>, no installer</span>
+        <span><b>Windows 7</b> to Windows 11</span>
+        <span>No drivers, no Npcap</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="win" role="img" aria-label="The LAN Scanner window">
+        <div>
+          <div class="bar">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#2563EB"/><path d="M6.2 11.2a8.2 8.2 0 0 1 11.6 0M8.9 13.9a4.4 4.4 0 0 1 6.2 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="12" cy="16.6" r="1.7" fill="#fff"/></svg>
+            <span class="title">LAN Scanner</span>
+            <button class="tab" id="t-dash" aria-selected="true">Dashboard</button>
+            <button class="tab" id="t-dev" aria-selected="false">Devices</button>
+            <span class="ctl"><span>⚙</span><span>–</span><span>✕</span></span>
+          </div>
+
+          <div class="view on" id="v-dash">
+            <div class="vh">
+              <div class="t"><b>Groups</b><span id="dash-sum"></span></div>
+              <span class="acts"><span class="mini">+ New group</span><span class="mini">Check groups</span><span class="mini p">Rescan</span></span>
+            </div>
+            <div class="tiles" id="tiles"></div>
+            <div class="foot" id="dash-foot"></div>
+          </div>
+
+          <div class="view" id="v-dev">
+            <div class="vh">
+              <div class="t"><b class="mono" style="font-family:inherit">192.168.1.0/24</b><span>Ethernet · Scanned 12:04 PM · 8 devices found</span></div>
+              <span class="acts"><span class="mini">All groups ▾</span><span class="mini p">Rescan</span></span>
+            </div>
+            <div class="prog"></div>
+            <div class="list"><table><thead><tr><th>Name</th><th>IP address</th><th>MAC</th><th>Vendor</th><th>Ping</th></tr></thead><tbody id="rows"></tbody></table></div>
+            <div class="foot"><span id="dev-sum"></span><span class="r"><span class="sw"></span><span style="color:var(--ink)">every 5 min</span></span></div>
+          </div>
+        </div>
+      </div>
+      <p class="sample">Example data. Click Devices in the window to see the list.</p>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="features">
+  <div class="wrap">
+    <h2>Everything a small network needs, nothing it doesn't</h2>
+    <div class="grid" id="feats"></div>
+  </div>
+</section>
+
+<section class="band how" id="how">
+  <div class="wrap">
+    <h2>How a scan works</h2>
+    <p class="muted" style="margin-top:12px;max-width:40em">The list appears as soon as the sweep finishes. Names fill in while you look. On a typical home or office /24 the whole scan takes about four seconds.</p>
+    <div class="steps" id="steps"></div>
+    <div class="axis" style="margin-top:8px"><div></div><div><span>0 s</span><span>1 s</span><span>2 s</span><span>3 s</span><span>4 s</span></div></div>
+  </div>
+</section>
+
+<section class="band req" id="get">
+  <div class="wrap">
+    <div>
+      <h2>Requirements</h2>
+      <dl>
+        <dt>Windows</dt><dd>7 SP1, 8.1, 10, 11, Server 2016 and later</dd>
+        <dt>Runtime</dt><dd>.NET Framework 4.6.2 or later. Built into Windows 10 and 11; Windows 7 needs it installed once.</dd>
+        <dt>Rights</dt><dd>A standard user account. No administrator rights.</dd>
+        <dt>Network</dt><dd>One active wired or Wi‑Fi adapter. Subnets larger than /24 are scanned as the /24 around your PC.</dd>
+        <dt>Disk</dt><dd>945 KB, plus a small devices.json next to the exe</dd>
+      </dl>
+    </div>
+    <div class="get">
+      <h2>Get it</h2>
+      <p class="muted" style="margin-top:10px">LAN Scanner is a single portable file. Copy it anywhere, a USB stick included, and run it.</p>
+      <div class="file">
+        <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#2563EB"/><path d="M6.2 11.2a8.2 8.2 0 0 1 11.6 0M8.9 13.9a4.4 4.4 0 0 1 6.2 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="12" cy="16.6" r="1.7" fill="#fff"/></svg>
+        <div><b>LanScanner.exe</b><span class="muted" style="font-size:14px">Version 1.0 · 945 KB · White Coat Foundry</span></div>
+      </div>
+      <ol>
+        <li><b>Run LanScanner.exe.</b> It finds your network and scans straight away.</li>
+        <li><b>Right-click a device</b> to rename it, watch it, or put it in a group.</li>
+        <li><b>Close the window</b> and it keeps watching from the tray.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:24px">
+  <div class="wrap"><span>© 2026 White Coat Foundry</span><span>LAN Scanner 1.0</span></div>
+</footer>
+
+<script>
+{
+  const c = {on: '#34D399', warn: '#FBBF24', down: '#F87171', muted: '#9AA3B2'};
+
+  const tiles = [
+    {n: 'CCTV', on: 4, t: 6, down: ['Gate camera', 'Yard camera']},
+    {n: 'Servers', on: 3, t: 3, down: []},
+    {n: 'Printers', on: 1, t: 2, down: ['Office printer']},
+    {n: 'Access points', on: 4, t: 4, down: []},
+    {n: 'Phones', on: 5, t: 5, down: []},
+    {n: 'Smart home', on: 6, t: 6, down: []}
+  ];
+  const colour = g => g.on === g.t ? c.on : g.on < g.t * 0.6 ? c.down : c.warn;
+  document.getElementById('tiles').innerHTML = tiles.map(g => `
+    <div class="tile">
+      <div class="n"><span>${g.n}</span><i class="dot" style="background:${colour(g)}"></i></div>
+      <div class="c"><b>${g.on}</b>/${g.t} online</div>
+      <div class="pb"><i style="width:${g.on / g.t * 100}%;background:${colour(g)}"></i></div>
+      <div class="note" style="color:${g.down.length ? colour(g) : c.muted}">${g.down.length ? g.down.length + ' down · ' + g.down.join(', ') : 'All online'}</div>
+    </div>`).join('');
+  document.getElementById('dash-sum').textContent = '26 devices · 23 online · 3 down · Scanned 12:04 PM';
+  document.getElementById('dash-foot').textContent = '6 groups · 4 devices unassigned';
+
+  const rows = [
+    {s: 'on', w: 1, n: 'NAS', ip: '192.168.1.10', mac: '00:11:32:4A:7C:01', v: 'Synology', p: '1 ms'},
+    {s: 'down', w: 1, n: 'Gate camera', ip: '192.168.1.41', mac: 'BC:AD:28:19:E2:5F', v: 'Hikvision', p: 'Down 12 min'},
+    {s: 'on', w: 1, n: 'Router', ip: '192.168.1.1', mac: '50:C7:BF:12:34:56', v: 'TP-Link', p: '2 ms'},
+    {s: 'on', n: 'DESKTOP-7Q2', ip: '192.168.1.20', mac: 'D8:BB:C1:0E:91:3A', v: 'Micro-Star', p: '—'},
+    {s: 'new', n: 'Private MAC device', ip: '192.168.1.57', mac: '3A:4F:0D:88:21:C7', v: 'Private MAC', p: '—'},
+    {s: 'on', n: 'Living Room TV', ip: '192.168.1.62', mac: 'A8:23:FE:5B:44:10', v: 'LG Electronics', p: '—'},
+    {s: 'on', n: 'raspberrypi', ip: '192.168.1.77', mac: 'B8:27:EB:6C:02:9D', v: 'Raspberry Pi Foundation', p: '—'},
+    {s: 'on', n: 'Office printer', ip: '192.168.1.90', mac: '3C:2A:F4:71:0B:E8', v: 'Brother', p: '—'}
+  ];
+  const dotOf = r => r.s === 'down' ? c.down : r.s === 'new' ? c.warn : c.on;
+  const pingOf = r => !r.w ? c.muted : r.s === 'down' ? c.down : c.on;
+  document.getElementById('rows').innerHTML = rows.map(r => `
+    <tr class="${r.s === 'on' ? '' : r.s}">
+      <td><i class="dot" style="background:${dotOf(r)};margin-right:10px"></i>${r.w ? '<span class="star">★</span> ' : ''}${r.n}</td>
+      <td>${r.ip}</td><td class="mono" style="color:var(--muted)">${r.mac}</td>
+      <td style="color:var(--muted)">${r.v}</td><td style="color:${pingOf(r)}">${r.p}</td>
+    </tr>`).join('');
+  document.getElementById('dev-sum').textContent = '7 online · 1 new · 3 watched · 1 down';
+
+  const icon = d => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const feats = [
+    {h: 'Finds everything', i: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>', p: 'A fast ping sweep plus the ARP table, so devices that ignore ping still show up.'},
+    {h: 'Names it', i: '<path d="M4 7h16M4 12h10M4 17h7"/>', p: 'Hostnames from DNS, NetBIOS, mDNS and UPnP. Vendors from a built-in table of 40,000 makers. Rename anything you like.'},
+    {h: 'Spots newcomers', i: '<path d="M12 5v14M5 12h14"/>', p: 'A device it has never seen raises a tray alert and stays amber until you mark it trusted.'},
+    {h: 'Watches what matters', i: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>', p: 'Star a device and it is pinged every 30 seconds. You hear about it when it stops answering, and again when it is back.'},
+    {h: 'Groups on a dashboard', i: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>', p: 'Cameras, servers, printers: each group is a tile that turns amber or red as members drop off.'},
+    {h: 'Stays out of the way', i: '<path d="M4 17h16M7 13l5-5 5 5"/>', p: 'Lives in the tray, rescans every few minutes, starts with Windows if you want. No installer, no services.'}
+  ];
+  document.getElementById('feats').innerHTML = feats.map(f => `<div class="feat"><h3>${icon(f.i)}${f.h}</h3><p>${f.p}</p></div>`).join('');
+
+  const steps = [
+    {h: 'Ping sweep', s: '64 hosts at a time', a: 0, b: 2.2, t: 'All 254 addresses'},
+    {h: 'ARP table', s: 'Catches silent devices', a: 2.2, b: 2.4, t: ''},
+    {h: 'List appears', s: 'With vendor names', a: 2.4, b: 2.5, t: ''},
+    {h: 'Names resolve', s: 'Four sources at once', a: 2.5, b: 3.9, t: 'DNS · NetBIOS · mDNS · UPnP'}
+  ];
+  const span = 4;
+  document.getElementById('steps').innerHTML = steps.map(s => `
+    <div class="step">
+      <div class="lab"><b>${s.h}</b><span>${s.s}</span></div>
+      <div class="track"><i style="left:${s.a / span * 100}%;width:${Math.max(1.2, (s.b - s.a) / span * 100)}%"></i><span style="padding-left:calc(${s.b / span * 100}% + 10px)">${s.t || ''}</span></div>
+    </div>`).join('');
+  document.querySelector('.step:first-child .track span').style.cssText = 'color:#fff';
+
+  const tabs = {dash: 'v-dash', dev: 'v-dev'};
+  for (const k of Object.keys(tabs)) {
+    document.getElementById('t-' + k).addEventListener('click', () => {
+      for (const j of Object.keys(tabs)) {
+        document.getElementById('t-' + j).setAttribute('aria-selected', j === k);
+        document.getElementById(tabs[j]).classList.toggle('on', j === k);
+      }
+    });
+  }
+}
+</script>
+</body>
+</html>

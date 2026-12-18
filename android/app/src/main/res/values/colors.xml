@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="window">#12151C</color>
+    <color name="chrome">#0D1016</color>
+    <color name="surface">#1A1F29</color>
+    <color name="border">#2F384A</color>
+    <color name="ink">#E6E9EF</color>
+    <color name="muted">#9AA3B2</color>
+    <color name="accent">#2563EB</color>
+    <color name="accent_hover">#3B82F6</color>
+</resources>
