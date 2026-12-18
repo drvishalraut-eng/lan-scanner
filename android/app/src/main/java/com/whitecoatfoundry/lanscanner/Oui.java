@@ -28,7 +28,7 @@ final class Oui {
         Map<Integer, String> loaded = new HashMap<>();
         Map<String, String> names = new HashMap<>();
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(
-                new GZIPInputStream(assets.open("oui.gz")), StandardCharsets.UTF_8))) {
+                new GZIPInputStream(assets.open("oui.dat")), StandardCharsets.UTF_8))) {
             String line;
             while ((line = reader.readLine()) != null) {
                 if (line.length() < 8) continue;
